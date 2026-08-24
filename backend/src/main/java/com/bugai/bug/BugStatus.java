@@ -1,0 +1,16 @@
+package com.bugai.bug;
+
+public enum BugStatus {
+    CREATED,
+    ANALYZING,
+    CODE_LOCALIZED,
+    TEST_GENERATED,
+    TESTING,
+    REPRODUCED,
+    ROOT_CAUSE_FOUND,
+    FIX_GENERATED,
+    VERIFYING,
+    VERIFIED,
+    FAILED,
+    REGRESSION_DETECTED
+}

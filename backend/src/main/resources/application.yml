@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: ai-bug-analyzer
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/bugai_db}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+jwt:
+  secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+  expiration-ms: 86400000
+
+gemini:
+  api-key: ${GEMINI_API_KEY:demo-key}
+  model: ${GEMINI_MODEL:gemini-1.5-pro}
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
+  sandbox:
+    workspace-dir: ${SANDBOX_WORKSPACE_DIR:./sandbox-workspaces}
+    docker-image: maven:3.9-eclipse-temurin-21
+    auto-cleanup: ${SANDBOX_AUTO_CLEANUP:false}
+  demo-repo-path: ${DEMO_REPO_PATH:./demo-repository}
+
+server:
+  port: 8080
+
